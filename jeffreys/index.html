@@ -1725,6 +1725,29 @@ body.icOn #ulHome,body.icOn .wzS.hm,body.icOn #music,body.icOn .psBrand{visibili
 .iceBoard strong,.iceBoard span{display:block}.iceBoard span{font-size:11px;margin-top:5px;color:#c3d9ee}
 .iceBoard:disabled{opacity:.6;cursor:default}.iceBoard[aria-pressed=true]{border-color:#ffd28a}
 @media(max-height:490px){#icLd{box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 3vw 6px;gap:5px;overflow-y:auto;justify-content:flex-start!important;flex-direction:column!important;flex-wrap:nowrap!important}#icLd .icLoadHead{display:flex!important;position:sticky;top:0;z-index:2;align-self:center;flex-shrink:0;margin:0;padding:2px 6px;background:#0c1a30;border-radius:6px}#icLd .box{width:min(550px,90vw);gap:4px}#icLd .icZw{height:clamp(82px,28vh,150px)}#icLd .box h4,#icLd .box p{margin-block:2px}#icLd .icDots{margin:2px 0}#icLd .pl button{padding:5px 9px}}
+</style><style id="ice-stage-transition">
+#icS:has(.iceGate){justify-content:safe center;gap:14px;padding:clamp(12px,4vh,48px) 4vw 18px;overflow:auto;box-sizing:border-box}
+#icS:has(.iceGate)>.icHd{margin:0;justify-content:center;flex-shrink:0}
+#icS:has(.iceGate)>.icHd img.lg{height:clamp(25px,5vh,48px)}
+.iceGate{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"info art" "progress progress";align-items:stretch;width:min(1040px,92vw);overflow:hidden;border:1px solid #6b9db356;border-radius:clamp(14px,2vw,24px);background:linear-gradient(141deg,#132b40 0%,#071627 68%);box-shadow:0 22px 65px #01081580;text-align:left;color:#f4f9fc}
+.iceGateInfo{grid-area:info;z-index:1;padding:clamp(20px,4.7vw,59px);padding-right:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.65vh,18px)}
+.iceGateStatus{display:inline-flex;align-items:center;gap:.55em;font:800 clamp(10px,1.1vw,13px)/1 var(--ps-f);letter-spacing:.16em;color:#b5ebfd;text-transform:uppercase}
+.iceGateStatus::before{content:"";width:8px;height:8px;border-radius:50%;background:#a4f0ef;box-shadow:0 0 9px #a4f0ef70}
+.iceGate h2{margin:0;font:italic 900 clamp(31px,6.4vw,88px)/.92 var(--ps-f);text-transform:uppercase;letter-spacing:-.022em;overflow-wrap:anywhere;text-wrap:balance}
+.iceGateMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:750 clamp(11px,1.3vw,14px)/1.25 var(--ps-f);color:#d5eefb}
+.iceGateTemp{border:1px solid #779bb56b;padding:.3em .65em;border-radius:6px;white-space:nowrap;color:#f7fbff;font-weight:850}
+.iceGateTag{margin:0;font:540 clamp(12px,1.55vw,17px)/1.35 var(--ps-f);color:#c2d5e1}
+.iceGateInfo .icGo{display:inline-flex;align-items:center;gap:.65em;margin:.32em 0 0;border:0;border-radius:999px;background:linear-gradient(110deg,#ed64a3,#ffb359);color:#101927;font:italic 900 clamp(12px,1.4vw,16px)/1 var(--ps-f);padding:12px clamp(14px,2.2vw,24px);box-shadow:none;letter-spacing:.06em;cursor:pointer}.iceGateInfo .icGo:hover{background:linear-gradient(110deg,#f683b7,#ffc480)}.iceGateInfo .icGo:focus-visible{outline:2px solid #c6f1ff;outline-offset:3px}
+.iceGateArt{grid-area:art;min-width:0;overflow:hidden;position:relative;align-self:stretch;min-height:240px;background:radial-gradient(ellipse at 79% 35%,#2e6682 0%,#143650 38%,transparent 72%)}
+.iceGateArt svg{position:absolute;bottom:-2px;right:-15%;width:128%;height:100%;max-width:none}
+.iceGateIndex{position:absolute;top:clamp(12px,3vh,30px);right:clamp(12px,3vw,36px);z-index:1;color:#d2e7f3;font:800 clamp(10px,1.3vw,14px)/1 var(--ps-f);letter-spacing:.12em}
+.iceGateProgress{grid-area:progress;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:clamp(12px,2.5vw,26px) clamp(16px,4.7vw,59px);background:#081727;border-top:1px solid #749cb342}
+.iceGateProgress b{display:block;color:#f6fbff;font:850 clamp(13px,1.7vw,18px)/1.14 var(--ps-f)}
+.iceGateProgress p{margin:5px 0 0;color:#aac7d8;font:560 clamp(11px,1.2vw,14px)/1.28 var(--ps-f)}
+.iceGateTicks{display:flex;gap:5px;align-items:center;white-space:nowrap;font:800 13px/1 var(--ps-f);color:#b6edfb}
+.iceGateTicks i{display:block;width:clamp(12px,2vw,25px);height:4px;border-radius:3px;background:#a1e7f7}.iceGateTicks span{margin-left:4px}
+@media(max-width:580px) and (orientation:portrait){.iceGate{grid-template-columns:1fr;grid-template-areas:"art" "info" "progress"}.iceGateArt{min-height:138px}.iceGateArt svg{width:100%;right:0}.iceGateInfo{padding:16px 17px}.iceGateProgress{padding:12px 15px}.iceGate h2{font-size:clamp(30px,9vw,49px)}}
+@media(max-height:490px) and (orientation:landscape){#icS:has(.iceGate){padding:9px 4vw;gap:7px}.iceGateInfo{padding:13px 15px;gap:6px}.iceGate h2{font-size:clamp(27px,6vw,46px)}.iceGateArt{min-height:0}.iceGateTag{font-size:12px}.iceGateInfo .icGo{padding:8px 13px}.iceGateProgress{padding:9px 15px}.iceGateProgress p{font-size:11px}}
 </style></head>
 <body>
 <canvas id="c"></canvas>
@@ -3258,9 +3281,17 @@ var EMS=1;window.__mvThin=true;window.__lipHalf=true;   /* up-1203g: the size of
 function emWrap(f){return function(){const e=EMS;EMS=window.__mvThin?0.8:1;try{return f.apply(this,arguments)}finally{EMS=e}}}
 function lipPenNow(){if(sf.mode==='float')return 1;if(sf.mode!=='ride')return 0;const top=S.top||1,mv=!!(sf.cv||sf.rh||sf.c360||sf.pivot>0),zone=mv?Math.max(0.9,0.22*top):Math.max(0.45,0.09*top);return sstep(top-zone,top-0.04,sf.p)}   /* how far the board is into the lip, as lipTrail counts it */
 function emit(x,y,z,vx,vy,vz,life,s0,s1,al,grav,drag,fd,fan){if(pThin&&(++pSkip%5)<2)return;const i=pHead;pHead=(pHead+1)%PN;
-  pP[i*3]=x;pP[i*3+1]=y;pP[i*3+2]=z;pV[i*3]=vx;pV[i*3+1]=vy;pV[i*3+2]=vz;pLife[i]=life;pMax[i]=life;pS0[i]=s0*EMS;pS1[i]=s1*EMS;pAl[i]=al;pGr[i]=grav;pDr[i]=drag;pFd[i]=fd|0;pFan[i]=fan|0}   /* fd: 0 spray, 1 white water, 2 a streak of the water fan */
+  pP[i*3]=x;pP[i*3+1]=y;pP[i*3+2]=z;pV[i*3]=vx;pV[i*3+1]=vy;pV[i*3+2]=vz;pLife[i]=life;pMax[i]=life;pS0[i]=s0*EMS;pS1[i]=s1*EMS;pAl[i]=al;pGr[i]=grav;pDr[i]=drag;pFd[i]=fd|0;pFan[i]=fan|0;if(fan){pFanX[i]=x;pFanY[i]=y;pFanZ[i]=z}}   /* fd: 0 spray, 1 white water, 2 a streak of the water fan */
 function fanEmit(x,y,z,vx,vy,vz,life,s0,s1,al,grav,drag,fd){emit(x,y,z,vx,vy,vz,life,s0,s1,al,grav,drag,fd,1)}
-const pFan=new Uint8Array(PN);
+const pFan=new Uint8Array(PN),pFanX=new Float32Array(PN),pFanY=new Float32Array(PN),pFanZ=new Float32Array(PN);
+function fanLanding(k,vy,dx,dy,dz){
+  // Let the working rail's entire early throw open; only its descending tail
+  // loses the outliers, leaving the quiet droplets nearest the break point.
+  const tail=sstep(.46,.75,k)*sstep(.1,1.7,-vy);
+  const far=sstep(7,30,dx*dx+dz*dz);
+  const low=sstep(.75,3.4,-dy);
+  return 1-tail*Math.max(.43*low,.97*far);
+}
 const partGeo=new THREE.BufferGeometry();
 partGeo.setAttribute('aFan',new THREE.BufferAttribute(pFan,1).setUsage(THREE.DynamicDrawUsage));
 partGeo.setAttribute('position',new THREE.BufferAttribute(pP,3).setUsage(THREE.DynamicDrawUsage));
@@ -3366,6 +3397,12 @@ function updateParticles(dt){liveFanPalette();
       pV[i*3]*=d;pV[i*3+1]=pV[i*3+1]*d-pGr[i]*dt;pV[i*3+2]*=d;
       pP[i*3]+=pV[i*3]*dt;pP[i*3+1]+=pV[i*3+1]*dt;pP[i*3+2]+=pV[i*3+2]*dt;
       pSA[i*2]=lerp(pS0[i],pS1[i],Math.sqrt(k));pSA[i*2+1]=pFd[i]===2?pAl[i]*Math.min(k*12,1)*(1-k)*(1.25-0.25*k)+20:pAl[i]*Math.min(k*10,1)*(pFd[i]?1-sstep(0.5,1,k):(1-k)*(1-k)*1.6)+(pFd[i]?10:0);
+      if(pFan[i]&&pLife[i]>0&&k>.46&&pV[i*3+1]<-.1){
+        const a=i*3,j=i*2,packed=pSA[j+1],code=Math.floor(packed*.1)*10;
+        const soft=fanLanding(k,pV[a+1],pP[a]-pFanX[i],pP[a+1]-pFanY[i],pP[a+2]-pFanZ[i]);
+        pSA[j+1]=code+(packed-code)*soft;
+        pSA[j]*=.84+.16*soft;
+      }
       if(pLife[i]<=0)pSA[i*2]=0}
   }
   partGeo.attributes.position.needsUpdate=true;partGeo.attributes.aSA.needsUpdate=true;partGeo.attributes.aV.needsUpdate=true;partGeo.attributes.aFan.needsUpdate=true}
@@ -12181,8 +12218,15 @@ function endCard(){var o=S[ICE.suit],st=ST[ICE.stop];ICE.riding=false;ICE.pendin
  if(!last){ICE.unl=Math.max(ICE.unl,cur+2);ICE.stop=cur+1;ICE.justUnl=ICE.stop}else ICE.justUnl=-1;iceSave();
  ICE.self=1;try{window.__mmHome()}catch(_){}
  var nx=ST[ICE.stop];
- show(hd()+'<div class="icUn"><div class="ic">'+(last?'🏆':'🔓')+'</div><div class="icSub">'+U.unlockS+'</div><h2>'+(last?U.allDone:U.unlockT)+'</h2>'+(last?'<div class="icSub" style="letter-spacing:.06em;text-transform:none;font-size:15px;color:#d6e8f7">'+U.allDoneS+'</div>':'<div class="wv"><i>'+nx.wave+'</i> · '+nx.temp+'</div><div class="icSub" style="letter-spacing:.06em;text-transform:none;font-size:14px;color:#d6e8f7">'+nx.note+'</div>')+'<div class="icBt"><button class="icGo" id="icUc">'+U.cont+'</button></div></div>');
- var done=false;function fin(){if(done)return;done=true;circuit()}document.getElementById('icUc').onclick=function(e){e.stopPropagation();fin()};setTimeout(fin,3600)}
+ var v={"next": "PRÓXIMA PRAIA LIBERADA", "finish": "CIRCUITO COMPLETO", "completed": " concluída", "rule": "Surfe 3 ondas em cada praia para liberar a próxima.", "cont": "VOLTAR AO CIRCUITO", "spot": "VER PRÓXIMA PRAIA", "waves": "3 de 3 ondas", "index": "PARADA ", "degree": "Água "}, prev=ST[cur];
+ var art="<svg aria-hidden=\"true\" viewBox=\"0 0 540 380\" fill=\"none\" focusable=\"false\"><defs><linearGradient id=\"gateW\" x1=\"50\" y1=\"356\" x2=\"477\" y2=\"17\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#0e3457\"/><stop offset=\".54\" stop-color=\"#348cab\"/><stop offset=\"1\" stop-color=\"#cbf0f7\"/></linearGradient><linearGradient id=\"gateL\" x1=\"54\" y1=\"325\" x2=\"429\" y2=\"90\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#5badd4\" stop-opacity=\"0\"/><stop offset=\".59\" stop-color=\"#7cc8e4\"/><stop offset=\"1\" stop-color=\"#dcf7ff\"/></linearGradient></defs><path d=\"M-30 348C156 359 231 227 304 122c89-127 200-85 240-5-64-53-142-24-180 57-37 80 7 128 80 121 43-4 84-19 123-42v142H-30Z\" fill=\"url(#gateW)\" fill-opacity=\".65\"/><path d=\"M-30 348C156 359 231 227 304 122c89-127 200-85 240-5-64-53-142-24-180 57-37 80 7 128 80 121 43-4 84-19 123-42M-23 368c223 8 304-176 371-245 68-71 133-59 186-20M72 379c148-40 197-143 279-230 57-61 112-61 155-53M154 389c93-50 141-154 205-224 48-52 98-67 150-58M230 389c48-61 76-153 134-213 33-33 81-61 127-59M562 303c-103 61-209 35-235-10\" stroke=\"url(#gateL)\" stroke-width=\"1.5\"/><g fill=\"#cfecfb\"><circle cx=\"421\" cy=\"37\" r=\"2.3\"/><circle cx=\"476\" cy=\"51\" r=\"2\"/><circle cx=\"489\" cy=\"38\" r=\"1.2\"/><circle cx=\"459\" cy=\"28\" r=\"1.6\"/><circle cx=\"510\" cy=\"69\" r=\"1.2\"/><circle cx=\"436\" cy=\"45\" r=\"1.3\"/><circle cx=\"422\" cy=\"54\" r=\".9\"/></g></svg>";
+ show(hd()+'<section class="iceGate" aria-labelledby="iceGateTitle"><div class="iceGateInfo">'+
+ '<span class="iceGateStatus">'+(last?v.finish:v.next)+'</span><h2 id="iceGateTitle">'+(last?v.finish:nx.wave)+'</h2>'+
+ (last?'<p class="iceGateTag">'+U.allDoneS+'</p>':'<div class="iceGateMeta"><span>'+nx.loc+'</span><span class="iceGateTemp">'+v.degree+nx.temp+'</span></div><p class="iceGateTag">'+nx.note+'</p>')+
+ '<button type="button" class="icGo" id="icUc">'+(last?v.cont:v.spot)+' <span aria-hidden="true">→</span></button></div>'+
+ '<div class="iceGateArt" aria-hidden="true"><span class="iceGateIndex">'+v.index+(ICE.stop+1)+' / '+ST.length+'</span>'+art+'</div>'+
+ '<div class="iceGateProgress"><div><b>'+prev.wave+v.completed+'</b><p>'+v.rule+'</p></div><div class="iceGateTicks" aria-label="'+v.waves+'"><i></i><i></i><i></i><span aria-hidden="true">'+v.waves+'</span></div></div></section>');
+ var done=false;function fin(){if(done)return;done=true;circuit()}document.getElementById('icUc').onclick=function(e){e.stopPropagation();fin()};}
 setInterval(function(){if(ICE.on||ICE.view)try{__g.setSuit(0.75);__g.LYC.k.value=0;var b=[...document.querySelectorAll('button')].find(function(x){return /^SKIP/.test(x.textContent.trim())&&x.offsetParent&&!x.closest('#icLd')});if(b)b.click();var pk=document.getElementById('pick');if(pk&&!pk.classList.contains('off')){var pl=document.getElementById('pkL');if(pl)pl.click()}}catch(e){}},200);
 var mb=document.getElementById('icM');
 function leave(){ICE.self=1;ICE.on=false;ICE.riding=false;mb.classList.add('off');endc.classList.add('off');promo.classList.add('off');try{window.__mmHome()}catch(_){}circuit()}
