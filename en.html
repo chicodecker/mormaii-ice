@@ -4982,10 +4982,11 @@ function psxPalms(){if(!PSX.palms)envG.children.forEach(o=>{if(o.isInstancedMesh
 
 function spotTint(n){const on=SPOT.id!==1&&!SPOT.pool,U=waveMat.uniforms,S3=(u,v,k)=>u.value.set(v[0]*k,v[1]*k,v[2]*k);
   envG.visible=neonG.visible=!on;cityG.visible=!on&&!SPOT.pool;thmG.visible=SPOT.id===22;dxbG.visible=SPOT.id===23;{const pm=psxPalms();if(pm)pm.visible=SPOT.id!==22}   /* 2026-11-21 the Thames and Dubai pools: the pool's deck, their own city */tahitiG.visible=on;uluG.visible=false;campG.visible=false;amzG.visible=false;iceG.visible=false;penG.visible=namG.visible=mentG.visible=jbayG.visible=chicG.visible=mataG.visible=rosaG.visible=restG.visible=lobosG.visible=jbay2G.visible=safiG.visible=nazG.visible=false;SNOW.pts.visible=false;SUIT.value=0;U.uWDk.value=0;if(typeof RIG!=='undefined'&&RIG.kNeck){RIG.kNeck.material.color.set(0xb47b55);RIG.kNeck.material.emissive.set(0xb47b55)}U.uReef.value=on?1:0;scene.fog.density=SPOT.id===6?0.0007:SPOT.id===7?0.0017:SPOT.id===8?0.0019:SPOT.id===10?0.0012:SPOT.id===13?0.0009:SPOT.id===14?0.0006:SPOT.id===15?0.0007:SPOT.id===17?0.0008:SPOT.id===16?0.0006:SPOT.id===18?0.0008:0.0011;   /* clear tropical air: the far hills keep their colour */
-  try{bgpSet(SPOT.id)}catch(e){}
-  skyMat.uniforms.uIsl.value=BGP.S[SPOT.id]?0:1;
+  const iceBay=SPOT.id===12&&window.ICE&&(ICE.rideSpot===12||ICE.on&&!game.attract);
+  try{bgpSet(iceBay?-1:SPOT.id)}catch(e){}
+  skyMat.uniforms.uIsl.value=BGP.S[SPOT.id]&&!iceBay?0:1;
   if(!on)return;
-  const L=SPOT_LOOK[SPOT.id]||SPOT_LOOK[2];tahitiG.visible=!L.cliffs&&!L.camp&&!L.amz&&!L.ice&&!L.nam&&!L.mata&&!L.rosa&&!L.rest&&!L.lobos&&!L.jbay&&!L.safi&&!L.naz;   /* (J-Bay: only sea behind the wave, no generic hills) */uluG.visible=!!L.cliffs;campG.visible=!!L.camp;amzG.visible=!!L.amz;iceG.visible=!!L.ice;SNOW.pts.visible=!!L.ice;penG.visible=!!L.pen;namG.visible=!!L.nam;mentG.visible=!!L.ment;jbayG.visible=!!L.jbay;jbay2G.visible=!!L.jbay;chicG.visible=!!L.chic;mataG.visible=!!L.mata;rosaG.visible=!!L.rosa;restG.visible=!!L.rest;lobosG.visible=!!L.lobos;safiG.visible=!!L.safi;nazG.visible=!!L.naz;if(BGP.S[SPOT.id]){tahitiG.visible=uluG.visible=campG.visible=amzG.visible=iceG.visible=penG.visible=namG.visible=mentG.visible=jbayG.visible=jbay2G.visible=chicG.visible=mataG.visible=rosaG.visible=restG.visible=lobosG.visible=safiG.visible=nazG.visible=false}   /* 1120: the painted bands stand in for the 3D coast */
+  const L=SPOT_LOOK[SPOT.id]||SPOT_LOOK[2];tahitiG.visible=!L.cliffs&&!L.camp&&!L.amz&&!L.ice&&!L.nam&&!L.mata&&!L.rosa&&!L.rest&&!L.lobos&&!L.jbay&&!L.safi&&!L.naz;   /* (J-Bay: only sea behind the wave, no generic hills) */uluG.visible=!!L.cliffs;campG.visible=!!L.camp;amzG.visible=!!L.amz;iceG.visible=!!L.ice;SNOW.pts.visible=!!L.ice;penG.visible=!!L.pen;namG.visible=!!L.nam;mentG.visible=!!L.ment;jbayG.visible=!!L.jbay;jbay2G.visible=!!L.jbay;chicG.visible=!!L.chic;mataG.visible=!!L.mata;rosaG.visible=!!L.rosa;restG.visible=!!L.rest;lobosG.visible=!!L.lobos;safiG.visible=!!L.safi;nazG.visible=!!L.naz;if(BGP.S[SPOT.id]&&!iceBay){tahitiG.visible=uluG.visible=campG.visible=amzG.visible=iceG.visible=penG.visible=namG.visible=mentG.visible=jbayG.visible=jbay2G.visible=chicG.visible=mataG.visible=rosaG.visible=restG.visible=lobosG.visible=safiG.visible=nazG.visible=false}   /* 1120: the painted bands stand in for the 3D coast */
   U.uWDk.value=L.dark?1:0;if(L.suit===2){if(document.body.classList.contains('wcOn'))SUIT.value=0.75}else if(L.suit){SUIT.value=1;if(typeof RIG!=='undefined'&&RIG.kNeck){RIG.kNeck.material.color.set(0x070708);RIG.kNeck.material.emissive.set(0x000000)}}   /* (2: a fullsuit without the hood, the jersey over it) */if(window.ICE&&(ICE.on||game.attract))SUIT.value=0.75;   /* 2026-12-04 (the user) the replay behind the intro: surfers in a long john too */   /* the arctic: a black hooded wetsuit, gloves and boots */ULU.lights.emissiveIntensity=n?2.4:0.25;ULU.lights.color.set(n?0xffd9a0:0x9a8f80);
   tahitiG.children.forEach(m=>m.material.color.set(L.hill));tahitiG.scale.set(1,L.hy,1);tahitiG.rotation.y=L.rot;
   /* every wave keeps the finish of the first one (the pool's emerald water, glow and foam, just set by setTOD): the spot only tints it a little, and the reef floor a bit more */
@@ -8178,8 +8179,8 @@ function persArms(k,time){const P=PERS[k];if(!P)return;const F=J.front,S=J.axis,
   else if(g==='num1'){Pp(J.shF,0.08,0.05,0.58);J.hFt.lerp(o,gw)}   /* number one, the arm straight up */
   else if(g==='pray'){Pp(J.chest,0.24,0.025,0.08);J.hFt.lerp(o,gw);Pp(J.chest,0.24,-0.025,0.08);J.hBt.lerp(o,gw)}   /* hands together at the chest, eyes down */
   else persGest2(g,t,gw,Pp)}   /* 2026-11-22 the new trim gestures (pers1122) */
-function nxPost(){const B=typeof BODIES!=='undefined'&&BODIES.act&&BODIES[BODIES.act];return (B&&B.post)||(BODIES.act&&PSTY[BODIES.act])||0}   /* 2026-11-21 THE WORLD CHAMP: a strong, athletic posture, no hunch */
-const NXS_K={girl:1,theo2:1};function nxStyled(k){return !!(k&&(NX[k]||NXS_K[k]))}   /* 2026-11-20 THE GIRL and THEO 2 get a style of their own too */
+function nxPost(){const B=typeof BODIES!=='undefined'&&BODIES.act&&!/^chumbo/.test(BODIES.act)&&BODIES[BODIES.act];return (B&&B.post)||(BODIES.act&&PSTY[BODIES.act])||0}   /* 2026-11-21 THE WORLD CHAMP: a strong, athletic posture, no hunch */
+const NXS_K={girl:1,theo2:1};function nxStyled(k){return !!(k&&!/^chumbo/.test(k)&&(NX[k]||NXS_K[k]))}   /* 2026-11-20 THE GIRL and THEO 2 get a style of their own too */
 function nxStyleIn(time,dt){const k=typeof BODIES!=='undefined'&&BODIES.act;if(!nxStyled(k)){A.nxFF=A.nxFB=0;return null}
   const on=game.state==='ride'&&sf.mode==='ride'&&!AT.claim&&(A.prone||0)<0.5?1:0,w=A.nxW=damp(A.nxW||0,on,on?3:6,dt);if(w<0.01){A.nxFF=A.nxFB=0;return null}
   const s={c:AT.crouch,l:AT.look,x:AT.shiftX,g:AT.gz,d:AT.drag,hb:AT.hipBack,hr:AT.hroll},c=AT.crouch||0,mv=!!(sf.cv||sf.c360||sf.rh||sf.tt||sf.pivot>0||(sf.hit||0)>0.05);   /* (2026-11-19 sf.hit fades to a tiny number, never quite 0: it read as a manoeuvre all the time) */
@@ -8280,6 +8281,10 @@ function poseRider0(time,dt){
         hp=A.hip.step(AT.hip,dt,1.9,0.8),sn=clamp(A.snap.step(AT.snap,dt,3.0,0.9),0,1.1);
   const pr=A.prone,st=1-pr*pr*(3-2*pr),lamN=clamp(AT.rail,-1,1)*st,toe=Math.max(lamN,0),heel=Math.max(-lamN,0),fl=A.flail,air=A.air,cl=A.claim,gr=A.grab;
   const ti=clamp(A.intent.step(AT.intent,dt,3.1,0.85),-1.1,1.1)*st,toeI=Math.max(ti,0),heelI=Math.max(-ti,0),up=AT.vup*st,th_=A.throw,drv=A.drive=damp(A.drive,AT.drive||0,5,dt),tub=A.tube=damp(A.tube,AT.tube||0,5,dt),rev=A.rev=damp(A.rev||0,AT.rev||0,6,dt);
+  // Chumbo compresses above his feet in the opening bottom turn; this is a
+  // skeleton-only adjustment. Feet, board path, wave and timing are unchanged.
+  const firstOpen=sf.mode==='ride'&&!(sf.introT>0)&&!game.inTube&&!sf.belly&&!sf.straight&&!sf.endCl&&
+     (/^chumbo/.test(BODIES.act||'')||gmSurfNow()==='chumbo')?sstep(.02,.30,sf.openT||0)*(1-sstep(1.68,1.9,sf.openT||0))*st:0;
   WU.copy(UPV).applyQuaternion(_q.copy(riderG.quaternion).invert());if(RB)WU.z=-WU.z;   // mirrored rider: mirrored horizon
   // pelvis & legs
   const sy=(AT.slipYaw||0)*st,cs=Math.cos(sy),ss=Math.sin(sy);
@@ -8291,6 +8296,7 @@ function poseRider0(time,dt){
   if(bh>0.01){J.pel.x+=0.24*bh;J.pel.y+=0.06*bh;J.pel.z-=0.08*bh}   // backside hit: hips over the front foot, so the back leg straightens and kicks the tail
   const wk=A.walk=damp(A.walk||0,AT.walk||0,6,dt),wph=AT.wph||0,wpn=A.wpn=damp(A.wpn||0,AT.wpain||0,16,dt);
   if(wk>0.001){_a.set(-0.28+0.026*Math.sin(wph),0.81+0.035*Math.abs(Math.sin(wph))+0.06*wpn,-0.02+0.012*Math.sin(wph));J.pel.lerp(_a,wk)}   /* walking: hips centred over the feet, bobbing with each step, jerking up when a foot finds coral */
+  if(firstOpen>.001){J.pel.x+=.115*firstOpen;J.pel.z*=1-.24*firstOpen;J.pel.y-=.035*firstOpen;}
   if(GAGP.pel&&sf.mode==='gag')GAGP.pel(J);   /* a gag sets the hips (sitting on the duck) */
   {const hy=hp+0.45*sy;J.hax.set(st*Math.cos(hy),0,1-st+st*Math.sin(hy)).normalize()}
   J.hipF.copy(J.pel).addScaledVector(J.hax,0.088);J.hipF.y-=0.02;J.hipB.copy(J.pel).addScaledVector(J.hax,-0.088);J.hipB.y-=0.02;
@@ -8321,6 +8327,10 @@ function poseRider0(time,dt){
   if(bh>0.01){_c.set(0,0,-1).addScaledVector(WU,WU.z).normalize();_a.copy(_c).multiplyScalar(0.90).addScaledVector(WU,0.16).addScaledVector(XV,0.10).normalize();J.spine.lerp(_a,0.65*bh).normalize()}   // chest level with the world, out over the toes
   if(hbk>0.003)J.spine.addScaledVector(_d.set(0,0,-1),1.7*hbk).normalize();
   if((A.pend||0)>0.01){const ins=lamN>=0?-1:1;J.spine.addScaledVector(_d.set(0,0,1),0.24*ins*A.pend).addScaledVector(XV,0.10*A.pend).normalize()}   /* in the pendulum the chest folds into the turn, so the lead hand really gets down to the water */   /* the chest comes forward over the feet to balance the hips going back */
+  if(firstOpen>.001){
+    _d.copy(WU).addScaledVector(XV,.30).addScaledVector(ZV,-.065).normalize();
+    J.spine.lerp(_d,.63*firstOpen).normalize();
+  }
   J.chest.copy(J.pel).addScaledVector(J.spine,0.52);
   _a.copy(XV).applyAxisAngle(J.spine,-tw);J.axis.lerpVectors(ZV,_a,st);J.axis.addScaledVector(J.spine,-J.axis.dot(J.spine)).normalize();
   J.front.crossVectors(J.spine,J.axis);
@@ -8459,6 +8469,11 @@ function poseRider0(time,dt){
   if(A.gSnapT>0||A.gSnap>0.01){A.gSnapT=Math.max(0,(A.gSnapT||0)-dt);const gs=A.gSnap=damp(A.gSnap||0,A.gSnapT>0&&girlOn()&&sf.mode==='ride'?1:0,A.gSnapT>0?9:4,dt),gk=gs*(1-(A.prone||0))*(1-(A.flail||0));   /* 2026-11-19 (the user) THE GIRL after a snap: both arms thrown up high, open to the sky, a little sway of the wrists */
     if(gk>0.01){const X=_nxA.subVectors(J.shF,J.shB).normalize(),w=Math.sin(time*6.0);_nxB.copy(J.shF).addScaledVector(J.spine,0.50).addScaledVector(X,0.14+0.03*w).addScaledVector(J.front,0.05);J.hFt.lerp(_nxB,gk);
       _nxB.copy(J.shB).addScaledVector(J.spine,0.52).addScaledVector(X,-0.14+0.03*w).addScaledVector(J.front,0.02);J.hBt.lerp(_nxB,gk)}}   /* 2026-11-19 the six new surfers' arms */
+  if(firstOpen>.001){
+    _a.copy(J.shF).addScaledVector(XV,.29).addScaledVector(WU,-.37).addScaledVector(ZV,-.10);
+    _b.copy(J.shB).addScaledVector(XV,-.10).addScaledVector(WU,-.43).addScaledVector(ZV,.065);
+    J.hFt.lerp(_a,.78*firstOpen);J.hBt.lerp(_b,.87*firstOpen);
+  }
   J.haF.copy(A.hF.step(J.hFt,dt,hf,hz));J.haB.copy(A.hB.step(J.hBt,dt,AT.drag>0.5?5:hf,hz));
   J.shF.addScaledVector(J.spine,0.035*Math.max(0,_d.subVectors(J.haF,J.shF).normalize().dot(J.spine)));J.shB.addScaledVector(J.spine,0.035*Math.max(0,_d.subVectors(J.haB,J.shB).normalize().dot(J.spine)));
   ik(J.shF,J.haF,0.30,0.26,-0.25*st,-0.75*st+0.5*pr,0.6*st+pr,J.elF,J.tA);J.haF.copy(J.tA);
@@ -10179,7 +10194,10 @@ function swPick(){const SW=[1,1.14,0.9,1.07,0.94,1.18,0.97,1.1];game.swI=((game.
 function swNow(){if(!game.swNext)game.swNext=swPick();return game.swNext}   /* the next wave's swell, picked ahead so the wave choice can show it */
 function swTxt(o){const ft=4.3*((o&&o.hK)||1)*swNow()*3.28;return 'SWELL '+Math.round(ft)+'–'+Math.round(ft*1.3)+' FT'}
 function swWord(){const k=swNow();return k>=1.08?'BIG SWELL TODAY':k<=0.95?'CLEAN SWELL TODAY':'SOLID SWELL TODAY'}
-function startWave(att){if(!att&&plCrewGate())return;if(!att&&WC.on&&wcGate())return;if(!att&&PARTY.on){if(PARTY.done){champShow();return}const p=ptCur();if(p){setLycra(p.lyc);if(STANCE!==p.st)setMirror(p.st)}setTimeout(ptTurnShow,150)}   /* party: the next surfer's jersey and name */
+function startWave(att){
+  const iceId=!att&&window.ICE&&ICE.rideSpot;
+  if(iceId){game.pickSpot=iceId;if(SPOT.id!==iceId)setSpot(iceId);ICE.rideSpot=0}
+  if(!att&&plCrewGate())return;if(!att&&WC.on&&wcGate())return;if(!att&&PARTY.on){if(PARTY.done){champShow();return}const p=ptCur();if(p){setLycra(p.lyc);if(STANCE!==p.st)setMirror(p.st)}setTimeout(ptTurnShow,150)}   /* party: the next surfer's jersey and name */
   qQuiet=performance.now()+2000;if(typeof judgeHide==='function')judgeHide();if(!att&&game.pickSpot&&SPOT.id!==game.pickSpot)setSpot(game.pickSpot);   /* the wave the player picked, whatever the menu was showing */game.waveDur=SPOT.dur||80;game.nzBoom=0;{const wn=document.getElementById('waveBoxN'),wl=document.getElementById('waveBoxL');if(wn)wn.textContent=SPOT.full||SPOT.name||'';if(wl)wl.textContent=SPOT.loc||''}if(!att){game.swK=swNow();game.swNext=swPick()}else game.swK=1;   /* 2026-11-21 (the user) a different swell size every wave, always a good size: the one shown on CHOOSE YOUR WAVE */if(typeof FAUNA!=='undefined'){FAUNA.dolT=-1;FAUNA.dolOn=false;FAUNA.dol.forEach(D=>D.m.visible=false)}if(typeof setWaveDir==='function')setWaveDir(SPOT.planet?(SPOT.pk===2?0:1):SPOT.id===4||SPOT.id===6||SPOT.id===12||SPOT.id===18?1:SPOT.id===19||SPOT.id===2||SPOT.id===3||SPOT.id===10||SPOT.id===11||SPOT.id===13||SPOT.id===14||SPOT.id===15||SPOT.id===16||SPOT.id===17?0:STANCE);sf.reef=null;if(reefG)reefG.g.visible=false;SEC.forEach(C=>{if(C.fol||C.ahd){C.c0=C.c00;C.set=false}});/* 2026-11-25 (the user) ahd: the Campeche junction too */game.attract=!!att;boardLook();if(!att)window.psState=()=>game.attract?'attract':game.paused?'pause':game.state;   /* 2026-11-21 the top players counter asks this whether a wave is being surfed */if(!att&&window.psPlayed)try{psPlayed()}catch(e){}if(!att&&window.psWave)try{psWave(SPOT)}catch(e){}setBack();
   if(!att&&typeof setLycra==='function'){const L=['red','blue','yellow','black'];game.lycI=((game.lycI===undefined?Math.max(0,L.indexOf(PROG.lyc||'red')):game.lycI)+1)%L.length;setLycra(L[game.lycI]);if(localOn())localApply()}if(!att&&WC.on)wcRide();
   if(!att)try{musTheo()}catch(e){}   /* Theo's own songs on his waves */   /* (THE LOCAL always in his faded olive) */   /* a different jersey every wave */
@@ -10197,7 +10215,10 @@ function startWave(att){if(!att&&plCrewGate())return;if(!att&&WC.on&&wcGate())re
   sfxNoise(1.2,900,0.25);if((SPOT.id===5||SPOT.id===3||SPOT.id===1||SPOT.pool||SPOT.id===8||SPOT.id===9)&&!window.__manual)pickOpen()}   /* the pool, Lower Trestles and Pipeline break both ways: pick a side before the drop */
 function startAttract(){try{if(!(WC.on&&!WC.pick)){game.wx='';setTOD(0,false)}}catch(e){}startWave(true)}   /* 2026-11-22 the menus always in the golden morning light */
 function beginPlay(){if(tutLNeed()){tutLShow(beginPlay0);return}if(game.homeGuide){game.homeGuide=false;tutLShow(beginPlay0,{per:2.0});return}   /* 2026-11-18 after going back home, the guide again before the first wave, quicker, with SKIP */beginPlay0()}
-function beginPlay0(){initAudio();riderPrep(beginPlay1)}function beginPlay1(){trCancel();try{setTOD(todFor(SPOT.id),false)}catch(e){}   /* (the player's own light for the ride) */ADS.rode=true;initAudio();game.ts=1;startWave();musicGo()}   /* (initAudio first, inside the click, so the sound still unlocks if a loading screen comes before the wave) */
+function beginPlay0(){initAudio();riderPrep(beginPlay1)}function beginPlay1(){trCancel();
+  const iceId=window.ICE&&ICE.rideSpot;
+  if(iceId){game.pickSpot=iceId;if(SPOT.id!==iceId)setSpot(iceId)}
+  try{setTOD(todFor(SPOT.id),false)}catch(e){}   /* (the player's own light for the ride) */ADS.rode=true;initAudio();game.ts=1;startWave();musicGo()}   /* (initAudio first, inside the click, so the sound still unlocks if a loading screen comes before the wave) */
 /* 2026-11-18 the first time on a device, before the first wave: a quick tour of the six main moves, dressed as the loading screen (a drawing of the line on the wave, and how to do it) */
 function tutLNeed(){try{return !localStorage.getItem('playsurf_tutL')}catch(e){return false}}
 const TL={tm:0,i:0,cb:null,t0:0};
@@ -12938,8 +12959,8 @@ function grab(){const c=renderer.domElement,zoom=1.2;let sw=c.width/zoom,sh=sw*9
 /* ───────────────────────── main loop ───────────────────────── */
 const elScore=$('score').querySelector('b'),elSpeed=$('speed').querySelector('b'),elCombo=$('combo'),elTube=$('tube'),elTubeB=elTube.querySelector('b'),elBar=$('wavebar').querySelector('i');
 let tkErr=0,last=performance.now(),lastRaf=last,rafD=16.7,cadN=0,cadHold=4,cadBack=6,prPend=false,prOk=0,prN=0,clockT=0,hudAcc=0,hudPts=-1,hudSpd=-1,hudCmb=null,hudTube='',hudBar='';
-const REC_KEYS=['ffU','exV','exT','gag','standT','s','p','V','th','om','rail','steer','lam','lamG','mode','h','vh','spin','spinVis','airT','airDur','th0','pivot','introT','wT','burst','visible','splashed','tube','claimT','slip','fFoam','flip','layT','hit','fwT','pumpK','hideT','belly','fT','flPh','flT','flTT','flPL','flHop','flPx','flPy','flPz'],   /* (hideT, belly: an exit's hide-and-reappear and the belly ride, so the replay never starts with him hidden or lying down) */
-      REC_LERP=['s','p','V','om','rail','steer','lam','lamG','h','vh','spin','spinVis','airT','wT','flip','fwT','pumpK'];
+const REC_KEYS=['openT','ffU','exV','exT','gag','standT','s','p','V','th','om','rail','steer','lam','lamG','mode','h','vh','spin','spinVis','airT','airDur','th0','pivot','introT','wT','burst','visible','splashed','tube','claimT','slip','fFoam','flip','layT','hit','fwT','pumpK','hideT','belly','fT','flPh','flT','flTT','flPL','flHop','flPx','flPy','flPz'],   /* (hideT, belly: an exit's hide-and-reappear and the belly ride, so the replay never starts with him hidden or lying down) */
+      REC_LERP=['openT','s','p','V','om','rail','steer','lam','lamG','h','vh','spin','spinVis','airT','wT','flip','fwT','pumpK'];
 function frame(nowMs){
   requestAnimationFrame(frame);
   // display refresh = fastest callback spacing seen. A game frame runs once ~16 ms have passed (less half a refresh): on 120-240 Hz screens frames still
@@ -12972,7 +12993,7 @@ function trStep(dtR){if(!TR.on)return;const U=gradePass.uniforms.uTrK;TR.t+=dtR;
     if(TR.after){const a=TR.after;TR.after=null;a()}
     TR.ph=2;TR.t=0;return}
   const p=TR.t/TR.TB;if(p>=1){TR.on=false;U.value=0}else U.value=0.5+0.5*p}
-function reelCut(){const ids=(window.__iceReel&&window.__iceReel.length)?window.__iceReel:SPOTS.filter(o=>!o.soon&&!o.planet).map(o=>o.id);if(ids.length<1)return;const nx=ids[(ids.indexOf(SPOT.id)+1)%ids.length];REEL.i++;
+function reelCut(){if(window.ICE&&ICE.rideSpot)return;const ids=(window.__iceReel&&window.__iceReel.length)?window.__iceReel:SPOTS.filter(o=>!o.soon&&!o.planet).map(o=>o.id);if(ids.length<1)return;const nx=ids[(ids.indexOf(SPOT.id)+1)%ids.length];REEL.i++;
   if(nx!==SPOT.id)setSpot(nx);startAttract();
   const wx='';   /* 2026-11-22 (the user) the menus in clear morning light: no rain */   /* (no rain over the desert waves) */if(wx!==(game.wx||''))game.wx=wx;setTOD(0,false);
   const ff=0.9+((REEL.i*0.7)%1);TR.ffN=Math.round(ff*20);   /* straight into the middle of the ride, a few ticks per frame while the foam covers the screen */
@@ -13195,7 +13216,7 @@ function circuit(){var o=S[ICE.suit],F=!ICE.chosen;var jn=ICE.justUnl;setTimeout
  '<div class="icRoad">'+ST.map(function(s,i){return '<div class="icSt '+(i===ICE.stop?'cur':'')+(ICE.done[i]?' dn':'')+(i>=ICE.unl?' lk':'')+(i===ICE.justUnl?' nw':'')+'" data-nw="'+U.newBadge+'" data-i="'+i+'"><small>'+U.stop+(i+1)+(ICE.done[i]?' · ✓':'')+'</small><div class="tp">'+s.temp+'</div><div class="tm"><u style="margin-left:calc('+pos(s.temp)+'% - 5px)"></u></div><b>'+s.wave+'</b><em>'+s.loc+'</em>'+(i>=ICE.unl?'<div class="lkb">🔒 '+U.locked+'</div>':'')+'</div>'}).join('')+'</div>'+
  '<div class="icSub" style="max-width:780px;letter-spacing:.06em;text-transform:none;font-weight:600;color:#d6e8f7;font-size:14px">'+ST[ICE.stop].note+'</div>'+
  '<div class="icBt">'+(F?'<button class="icGo" id="icRide">'+U.pickSurf+'</button><button class="icBk" id="icHome">'+U.back+'</button><button class="icBk" id="icRk2">🏆 RANKING</button>':'<button class="icGo" id="icRide">'+U.ride+ST[ICE.stop].wave+' ▶</button><button class="icBk" id="icChg">'+U.chg+'</button><button class="icBk" id="icChgA">'+U.chgAth+'</button><button class="icBk" id="icRk2">🏆 RANKING</button>')+'</div><div class="icSub" style="opacity:.55;font-size:9px">'+U.unlockHint+' · '+U.approx+'</div>');
- root.querySelectorAll('.icSt').forEach(function(c){c.onclick=function(e){e.stopPropagation();var i=+c.dataset.i;if(i>=ICE.unl)return;ICE.stop=i;circuit()}});
+ root.querySelectorAll('.icSt').forEach(function(c){c.onclick=function(e){e.stopPropagation();var i=+c.dataset.i;if(i>=ICE.unl)return;ICE.stop=i;if(!ICE.chosen){athletes();return}go(i)}});
  document.getElementById('icRk2').onclick=function(e){e.stopPropagation();try{window.psRankOpen&&psRankOpen()}catch(_){}};if(F){document.getElementById('icRide').onclick=function(e){e.stopPropagation();athletes()};document.getElementById('icHome').onclick=function(e){e.stopPropagation();root.classList.add('off');hero.classList.remove('off')};return}document.getElementById('icRide').onclick=function(e){e.stopPropagation();go(ICE.stop)};document.getElementById('icChg').onclick=function(e){e.stopPropagation();choose()};document.getElementById('icChgA').onclick=function(e){e.stopPropagation();athletes()}}
 
 /* the circuit's waves in a darker, colder blue: deep navy water, a steel-blue light through the lip, grey-blue foam and air */
@@ -13206,11 +13227,11 @@ function coldWater(id){try{var L=__g.SPOT_LOOK[id];if(!L)return;var P=BRN[id]?BR
 /* 2026-12-02 the replays behind the menus: only the six cold waves, already in their dark blue / brown and their size */
 var cwI=setInterval(function(){try{if(window.__g&&__g.SPOT_LOOK&&__g.SPOTS){clearInterval(cwI);ST.forEach(function(s){coldWater(s.id)});window.__iceReel=ST.map(function(s){return s.id});try{var cur=__g.game.pickSpot;if(__g.game.attract&&window.__iceReel.indexOf(cur)<0)__g.reelCut()}catch(e){}}}catch(e){}},150);
 function pickAth(){try{var ids={chumbo:'chChumbo'},id=ids[ICE.ath]||'chPro',ix=__g.SV_L.findIndex(function(e){return e[0]===id});__g.svShow(true);__g.svPick(ix<0?0:ix,1);__g.svShow(false);__g.setSuit(0.75)}catch(e){}}
-function go(si){var o=S[ICE.suit],st=ST[si];ICE.stop=si;ICE.px=(ICE.px===undefined?0:ICE.px+1);pickAth();window.__iceNeo(o.shade,ICE.ath==='chumbo');ICE.on=true;ICE.riding=false;document.body.classList.remove('icOn');loader(si,function(){if(ICE.pendingRide)promoShow()});
+function go(si){var o=S[ICE.suit],st=ST[si];if(!st||si>=ICE.unl)return;ICE.stop=si;ICE.rideSpot=st.id;ICE.px=(ICE.px===undefined?0:ICE.px+1);pickAth();window.__iceNeo(o.shade,ICE.ath==='chumbo');ICE.on=true;ICE.riding=false;document.body.classList.remove('icOn');loader(si,function(){if(ICE.pendingRide)promoShow()});
  try{window.__mmSurf(ICE.ath||'pro')}catch(e){}
  coldWater(st.id);try{__g.game.pickSpot=st.id;__g.setSpot(st.id)}catch(e){}
  try{__g.setSuit(0.75)}catch(e){}
- setTimeout(function(){try{__g.wzGo(5)}catch(e){}setTimeout(function(){var b=document.getElementById('wzNext5');if(b)b.click()},500)},300)}
+ setTimeout(function(){if(ICE.rideSpot!==st.id)return;try{__g.wzGo(5)}catch(e){}setTimeout(function(){if(ICE.rideSpot!==st.id)return;var b=document.getElementById('wzNext5');if(b)b.click()},500)},300)}
 /* the feature sequence: zooms into a part of the suit and names it; used by the corner panel and by the loading screen */
 function featBox(box,o,withHd){box.innerHTML=(withHd?'<div class="icHdr"><span>'+U.tourTag+o.name+'</span><img src="'+LG+'" alt=""></div>':'')+'<div class="icZw"><img class="icZi" alt=""><div class="icRing"></div></div><div class="icTag"></div><h4></h4><p></p><div class="icDots"></div>';box.dataset.s=o.k}
 function featStep(box,o,idx){var t=o.tour[idx];if(box.dataset.s!==o.k||!box.querySelector('.icZw'))featBox(box,o,box.id==='icR');
