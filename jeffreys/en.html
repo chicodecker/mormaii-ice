@@ -7425,8 +7425,8 @@ function persArms(k,time){const P=PERS[k];if(!P)return;const F=J.front,S=J.axis,
   else if(g==='num1'){Pp(J.shF,0.08,0.05,0.58);J.hFt.lerp(o,gw)}   /* number one, the arm straight up */
   else if(g==='pray'){Pp(J.chest,0.24,0.025,0.08);J.hFt.lerp(o,gw);Pp(J.chest,0.24,-0.025,0.08);J.hBt.lerp(o,gw)}   /* hands together at the chest, eyes down */
   else persGest2(g,t,gw,Pp)}   /* 2026-11-22 the new trim gestures (pers1122) */
-function nxPost(){const B=typeof BODIES!=='undefined'&&BODIES.act&&BODIES[BODIES.act];return (B&&B.post)||(BODIES.act&&PSTY[BODIES.act])||0}   /* 2026-11-21 THE WORLD CHAMP: a strong, athletic posture, no hunch */
-const NXS_K={girl:1,theo2:1};function nxStyled(k){return !!(k&&(NX[k]||NXS_K[k]))}   /* 2026-11-20 THE GIRL and THEO 2 get a style of their own too */
+function nxPost(){const B=typeof BODIES!=='undefined'&&BODIES.act&&!/^chumbo/.test(BODIES.act)&&BODIES[BODIES.act];return (B&&B.post)||(BODIES.act&&PSTY[BODIES.act])||0}   /* 2026-11-21 THE WORLD CHAMP: a strong, athletic posture, no hunch */
+const NXS_K={girl:1,theo2:1};function nxStyled(k){return !!(k&&!/^chumbo/.test(k)&&(NX[k]||NXS_K[k]))}   /* 2026-11-20 THE GIRL and THEO 2 get a style of their own too */
 function nxStyleIn(time,dt){const k=typeof BODIES!=='undefined'&&BODIES.act;if(!nxStyled(k)){A.nxFF=A.nxFB=0;return null}
   const on=game.state==='ride'&&sf.mode==='ride'&&!AT.claim&&(A.prone||0)<0.5?1:0,w=A.nxW=damp(A.nxW||0,on,on?3:6,dt);if(w<0.01){A.nxFF=A.nxFB=0;return null}
   const s={c:AT.crouch,l:AT.look,x:AT.shiftX,g:AT.gz,d:AT.drag,hb:AT.hipBack,hr:AT.hroll},c=AT.crouch||0,mv=!!(sf.cv||sf.c360||sf.rh||sf.tt||sf.pivot>0||(sf.hit||0)>0.05);   /* (2026-11-19 sf.hit fades to a tiny number, never quite 0: it read as a manoeuvre all the time) */
