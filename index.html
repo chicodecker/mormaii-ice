@@ -3608,6 +3608,15 @@ const waveDef={
 #ifdef SKIN
       {float lw=dot(col,vec3(0.2126,0.7152,0.0722));col=mix(vec3(lw),col,mix(1.,uScnH.w-0.14,uScn.w))*mix(vec3(1.),uScn.rgb,uScn.w);col=mix(col,uScnH.rgb*1.15,0.08*uScn.w);foamC*=mix(vec3(1.),uScn.rgb,0.4*uScn.w);}   /* 1121 the water takes the tone of the wave's painted scenery: as saturated as the picture, tinted by its mean colour, a touch of its haze */
 #endif
+      // Only the colour of existing foam: preserve its light/dark detail and coverage.
+      if(fm>.002){
+        const vec3 luma=vec3(.2126,.7152,.0722);
+        vec3 sea=mix(uG1,uG2,.30);
+        float seaY=dot(sea,luma),whiteY=dot(foamC,luma);
+        vec3 tone=clamp((sea-vec3(seaY))/(seaY+.17),vec3(-.72),vec3(.72));
+        float shadow=1.-smoothstep(.35,.85,whiteY);
+        foamC=mix(foamC,vec3(whiteY),.79)+tone*(.045+.12*shadow)*whiteY;
+      }
       col=mix(col,foamC,fm);
       vec3 fogC=skyC(normalize(vec3(-V.x,0.03,-V.z)));
 #ifdef SKIN
@@ -3741,6 +3750,11 @@ const partMat=new THREE.ShaderMaterial({
 #ifdef SKIN
       col*=1.+0.25*vB*(1.-vF);/* 2026-11-25 (the user) less contrast, less saturation: more realistic */   /* WAVE SKIN: spray and the mist off the lip light up with the sun behind them */
 #endif
+      if(vF>.5&&vFan<.5){
+        float y=dot(col,vec3(.2126,.7152,.0722));
+        vec3 f=uFanShade-dot(uFanShade,vec3(.2126,.7152,.0722));
+        col=mix(col,vec3(y),.74)+f*(.14-.06*hb)*y;
+      }
       gl_FragColor=vec4(mix(col,fanWater(.36+.50*vB+.12*(1.-d),.79+.27*n),vFan),a*vA*mix(1.4,1.85,vF));}`,
   transparent:true,depthWrite:false});
 /* WAVE SKIN on/off: the wave's two materials and the spray (lite: see SKIN) */
