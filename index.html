@@ -13404,7 +13404,7 @@ function loader(si,done){var o=S[ICE.suit],st=ST[si];ICE.loading=true;root.class
  var ld=document.getElementById('icLd'),compact=compactIce(),between=ICE.px>0,simple=compact||!between;
  ld.classList.toggle('iceSimpleLoad',simple);
  var logo='<span class="iceLoadLockup" role="img" aria-label="Mormaii Ice Cold Surf Tour"><img src="'+hero.querySelector('img.icBig').getAttribute('src')+'" alt=""><span class="iceLoadName" aria-hidden="true"><strong>ICE COLD</strong><strong>SURF TOUR</strong></span></span>';
- if(simple){total=between?3100:1650;ld.innerHTML='<div class="iceLoadHead">'+logo+'</div><p class="iceLoadAction">Carregando a onda</p>'+(between?'<p class="iceLoadProduct">Neoprene Mormaii · '+Q.name+(Q.mm?' · '+Q.mm:'')+'</p>':'')+'<div class="iceSimpleProg" aria-hidden="true"><span id="icLdP"></span></div><button type="button" class="icGo" id="icLdS">PULAR</button>'}
+ if(simple){total=between?4400:1650;ld.innerHTML='<div class="iceLoadHead">'+logo+'</div><p class="iceLoadAction">Carregando a onda</p>'+(between?'<div class="iceLoadProduct"><img src="'+Q.img+'" alt="" width="48" height="60"><div class="iceLoadProductCopy"><small>Neoprene Mormaii'+(Q.mm?' · '+Q.mm:'')+'</small><strong>'+Q.name+'</strong><em>'+Q.tour[0].k+'</em></div></div>':'')+'<div class="iceSimpleProg" aria-hidden="true"><span id="icLdP"></span></div><button type="button" class="icGo" id="icLdS">PULAR</button>'}
  else ld.innerHTML='<div class="iceLoadHead"><span class="iceLoadLockup" role="img" aria-label="Mormaii Ice Cold Surf Tour"><img src="'+hero.querySelector('img.icBig').getAttribute('src')+'" alt=""><span class="iceLoadName" aria-hidden="true"><strong>ICE COLD</strong><strong>SURF TOUR</strong></span></span><span>×</span><b style="font:italic 900 clamp(14px,2.4vh,20px) var(--ps-f)">'+Q.name+(first?'':'<small style="display:block;font:800 9px/1.4 var(--ps-f);letter-spacing:.22em;color:var(--ic-ice);font-style:normal">'+(Q.cat||'')+(Q.mm?' · '+Q.mm:'')+'</small>')+'</b></div><div class="box"><div id="icLdB"></div><div class="pg"><b id="icLdP"></b></div><div class="pl"><span>'+U.loadT+' · '+st.wave+'</span><span id="icLdN">0%</span><button id="icLdS">'+U.skip+'</button></div></div>';
  ld.classList.remove('off');var box=document.getElementById('icLdB'),i=0,t0=Date.now(),fin=false;
  function fe(){featStep(box,Q,i%Q.tour.length);ld.classList.toggle('z',Q.tour[i%Q.tour.length].z>1.2)}
@@ -13586,6 +13586,21 @@ body.riding :is(#hud,#wavebar,#waveBox,#pop,#tube,#say,#tip,#ptTag,#music,.icFoo
 #icLd.iceSimpleLoad>.iceSimpleProg span{width:0;height:100%;display:block;background:linear-gradient(90deg,#4aa6e8,#9fdcff,#fff)}
 #icLd.iceSimpleLoad>.iceLoadAction{margin:0;color:#e3f3fb;font:750 15px/1.2 var(--ps-f)}
 #icLd.iceSimpleLoad>.iceLoadProduct{padding:0 12px;margin:0;color:#abcce0;font:650 clamp(10px,2.4dvh,13px)/1.3 var(--ps-f);letter-spacing:.04em;text-align:center}
+</style>
+<style id="ice-intermission-product">
+#icLd.iceSimpleLoad>.iceLoadProduct{
+ box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:11px;width:max-content;max-width:min(360px,calc(100vw - 32px));padding:0;text-align:left;
+}
+.iceLoadProduct img{width:48px;height:60px;object-fit:contain;display:block;border-radius:7px;background:#d8e6ef}
+.iceLoadProduct .iceLoadProductCopy{display:grid;gap:4px;min-width:0}
+.iceLoadProduct .iceLoadProductCopy small{color:#92cfe7;font:800 9px/1.05 var(--ps-f);letter-spacing:.11em;text-transform:uppercase}
+.iceLoadProduct .iceLoadProductCopy strong{color:#fff;font:850 13px/1.16 var(--ps-f);letter-spacing:.02em;overflow-wrap:anywhere}
+.iceLoadProduct .iceLoadProductCopy em{color:#b9d1e4;font:650 10px/1.17 var(--ps-f);font-style:normal;overflow-wrap:anywhere}
+#icLd.iceSimpleLoad>button#icLdS{
+ border-radius:12px;padding:0 15px;border:1px solid #aae2f488;color:#f5fbff;
+ background:#122c42;min-height:44px;font:800 11px/1 var(--ps-f);letter-spacing:.12em;box-shadow:none;
+}
+#icLd.iceSimpleLoad>button#icLdS:focus-visible{outline:2px solid #e8faff;outline-offset:3px}
 </style>
 </body>
 </html>
