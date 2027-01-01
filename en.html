@@ -3652,7 +3652,7 @@ body #ld.psPremiere .psFillLogo .psWaveFill{
 <div hidden><button id="qkGoB" type="button"></button><button id="chChemist" type="button"></button><button id="chKurt" type="button"></button><button id="chBob" type="button"></button><button id="chAmy" type="button"></button><button id="chWolfgang" type="button"></button><button id="chBrad" type="button"></button><button id="chJimi" type="button"></button><button id="chJohn" type="button"></button><button id="ckN" type="button"></button><button id="ckY" type="button"></button></div>
 <script type="module">
 import * as THREE from 'three';
-import {ngInit} from './ls/water40.js?v=531078ed';
+import {ngInit} from './ls/water41.js?v=3d148aee';
 /* fl1217: the test switches live in a plain object (asking window for them thousands of times a frame is slow); window.__x still reads and sets them */const WFL={};for(const k of '__fx24 __fan20 __tin20 __a2h __ap13 __bg13 __bg20 __cb __cb13 __cb9 __cbs __ce10 __cf10 __cl13 __cr13 __ct14 __cw13 __cz __dg13 __dn13 __dr13 __dv13 __eb9 __fg12 __fl17 __fm13 __fm15 __fp9 __fpPull __fs13 __fs15 __fsv __fx __gl __gm __gr __gx14 __hit __hl10 __k __k5 __k5bt __k5fade __kf10 __kp12 __kp9 __ks __lc12 __ld13 __lf9 __lg10 __lh12 __lp10 __lr9 __lt15 __lv13 __lv14 __lvAll __lvM __lw9 __mb12 __mfb __mic __mo10 __nk13 __np9 __nt12 __nw10 __pi9 __pz10 __qr10 __qs9 __qv10 __ro10 __rp12 __sd __sh13 __sm10 __sn12 __td13 __tk10 __tk13 __ts15 __ts15A __tw12 __ui13 __ui13hv __ui13kp __ui13lb __ui13ov __ui13xp __vc10 __wd __we13 __wn10 __ag21 __mf21 __sc21 __sa21 __pg22 __sp22 __sc22 __ub22 __bt22 __dr22'.split(' ')){WFL[k]=window[k];try{Object.defineProperty(window,k,{configurable:true,get:()=>WFL[k],set:v=>{WFL[k]=v}})}catch(e){}}
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -4384,7 +4384,7 @@ const noiseTex=makeNoiseTex();
 const SKIN={on:(()=>{try{return !/[?&]skin=0\b/.test(location.search)}catch(e){return true}})(),lite:(()=>{try{if(matchMedia('(pointer:coarse)').matches)return true;const gl=renderer.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info'),r=String(e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'');return /Intel|UHD|HD Graphics|Iris|Mali|Adreno \(TM\) [1-5]\d\d|PowerVR|SwiftShader|llvmpipe|Basic Render/i.test(r)}catch(e){return false}})()};   /* the light version on a phone and on the graphics chips the quality guess (QDEF) calls weak */
 function skinTex(frag,n){const rt=new THREE.WebGLRenderTarget(n,n,{wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false});rt.texture.anisotropy=2;
   const sc=new THREE.Scene(),m=new THREE.ShaderMaterial({vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:frag,depthTest:false,depthWrite:false}),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;sc.add(q);
-  try{const pr=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.render(sc,camera);renderer.setRenderTarget(pr)}catch(e){}m.dispose();q.geometry.dispose();return rt.texture}
+  try{const pr=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.render(sc,camera);renderer.setRenderTarget(pr)}catch(e){}m.dispose();q.geometry.dispose();rt.texture.userData.sk=[frag,n];return rt.texture}
 const SKIN_GL=`precision highp float;varying vec2 vU;
 float hs(float n){return fract(sin(n*12.9898)*43758.5453);}
 float vh(vec2 c,float P){c=mod(c,P);return fract(sin(dot(c,vec2(127.1,311.7)))*43758.5453);}
@@ -22164,6 +22164,37 @@ if(BR30.can){const G=GR29,ls={get(){try{return localStorage.getItem(R31.k)}catch
 {const cr=composer.render;composer.render=function(d){if(!lqOn())return cr.call(this,d);const b=bloom.strength,e=bloom.enabled;bloom.strength=b*LQ32.bl;if(!ML.low&&qLevel<=7)bloom.enabled=true;try{return cr.call(this,d)}finally{bloom.strength=b;bloom.enabled=e}}}
 startAttract();
 requestAnimationFrame(frame);
+
+/* wg33 (2027-01-01, the user, iPhone: "O que aconteceu com a onda no boletim.surf? Volte a onda anterior"): the water's textures are drawn by the graphics card when the page opens.
+   When the phone drops them from its memory nothing tells the game, and the whole wave runs smooth, with no threads, no ripples and no clouds. Before each wave and during it a
+   handful of points of each one is looked at (read back without waiting); an empty one is made again on the spot. window.__wg33=0: off */
+const WG=window.__WG={n:0,fix:0,log:[],busy:false,tries:0};
+{const gl=renderer.getContext(),N=16,rt=new THREE.WebGLRenderTarget(N,32,{depthBuffer:false,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false}),cam=new THREE.Camera(),sc=new THREE.Scene();
+ const mk=d3=>new THREE.ShaderMaterial({uniforms:{t:{value:null},L:{value:0}},depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:'precision highp float;precision highp sampler3D;uniform '+(d3?'sampler3D':'sampler2D')+' t;uniform float L;void main(){float i=floor(gl_FragCoord.x);vec3 p=fract(vec3(i*.6180340+.13,i*.7548777+.31,i*.5698403+.07));gl_FragColor=fract(textureLod(t,p'+(d3?'':'.xy')+',L)*4.+.01);}'});
+ const m2=mk(0),m3=mk(1),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m2);q.frustumCulled=false;sc.add(q);sc.matrixWorldAutoUpdate=false;let pb=null;
+ const list=()=>{const L=[],add=(n,t)=>{if(t&&t.isTexture&&renderer.properties.get(t).__webglTexture&&(t.isRenderTargetTexture||(t.image&&t.image.width>8)))L.push([n,t])};
+  add('noise',noiseTex);add('sRip',ripTex);add('sGx',gxTex);add('sFoam',foamTex);for(const k in NG.T)add(k,NG.T[k]);const u=NG.mats[0].uniforms.tL18;add('l18',u&&u.value);add('agua',T14.tx.value);add('ceu',skyMat.uniforms.t14S.value);return L.slice(0,16)};
+ const swap=(o,n)=>{const a=renderer.properties.get(o),b=renderer.properties.get(n);if(!n||!b.__webglTexture)return;const w=a.__webglTexture;a.__webglTexture=b.__webglTexture;gl.deleteTexture(w)};
+ const fix=B=>{const has=n=>B.find(x=>x[0]===n);let R=null;
+  for(const [n,t] of B){if(!t.isRenderTargetTexture){t.needsUpdate=true;renderer.initTexture(t)}else if(t.userData.sk)swap(t,skinTex(...t.userData.sk))}
+  if(B.some(x=>NG.T[x[0]]===x[1])||has('l18')){R=NG.rebake();for(const k in R.T)if(NG.T[k])swap(NG.T[k],R.T[k]);const l=NG.mats[0].uniforms.tL18;if(R.l18&&l&&l.value)swap(l.value,R.l18)}
+  renderer.resetState();try{NG.recap()}catch(e){}try{bakeEnv()}catch(e){}
+  WG.fix++;WG.log.push([B.map(x=>x[0]).join(),game.state,+(game.waveAge||0).toFixed(1)]);if(WG.log.length>9)WG.log.shift();
+  if(WG.fix===1)try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'agua-refeita',title:'A textura da agua foi refeita',event:true})}catch(e){}};
+ WG.look=()=>{if(WG.busy||window.__wg33===0||document.hidden||gl.isContextLost()||!NG.rebake)return;const L=list();if(!L.length)return;WG.busy=true;let s=null;
+  try{const old=renderer.getRenderTarget(),ac=renderer.autoClear;renderer.autoClear=false;
+   L.forEach(([n,t],i)=>{const m=t.isData3DTexture||t.image&&t.image.depth>1?m3:m2;q.material=m;m.uniforms.t.value=t;for(let l=0;l<2;l++){m.uniforms.L.value=m===m3?0:l*2;rt.viewport.set(0,i*2+l,N,1);renderer.setRenderTarget(rt);renderer.render(sc,cam)}});
+   if(!pb){pb=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,N*32*4,gl.STREAM_READ)}else gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb);
+   gl.readPixels(0,0,N,32,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);renderer.setRenderTarget(old);renderer.autoClear=ac;s=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
+  catch(e){gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);WG.busy=false;console.warn('wg33',e);return}
+  const t0=performance.now(),go=()=>{try{if(gl.isContextLost()){WG.busy=false;return}if(s&&gl.getSyncParameter(s,gl.SYNC_STATUS)!==gl.SIGNALED){if(performance.now()-t0<4000)return setTimeout(go,30);gl.deleteSync(s);WG.busy=false;return}if(s)gl.deleteSync(s);
+    const d=new Uint8Array(N*32*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,d);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);WG.n++;WG.busy=false;
+    const B=L.filter((x,i)=>{for(let l=0;l<2;l++){let v=0;for(let c=0;c<4;c++){let a=255,b=0;for(let p=0;p<N;p++){const z=d[((i*2+l)*N+p)*4+c];if(z<a)a=z;if(z>b)b=z}v=Math.max(v,b-a)}if(v<3)return true}return false});
+    WG.bad=B.map(x=>x[0]);if(!B.length){WG.tries=0;return}if(WG.tries++>=3)return;fix(B);setTimeout(WG.look,700)}catch(e){gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);WG.busy=false;console.warn('wg33',e)}};setTimeout(go,24)};
+ const f=startWave;startWave=function(){const r=f.apply(this,arguments);WG.tries=0;setTimeout(WG.look,40);setTimeout(WG.look,1500);return r};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){WG.tries=0;setTimeout(WG.look,250)}});
+ setTimeout(WG.look,2500);if(ML.on)setInterval(()=>{if(game.state==='ride'&&!game.attract&&!game.paused)WG.look()},4000)}
 </script>
 
 
