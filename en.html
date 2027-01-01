@@ -9595,7 +9595,7 @@ function bpFor(V,sc,id){const B=bpSpec(id),key=B.id+'/'+id,art=B.id==='soft'&&id
     const G=new THREE.Group();G.add(I);G.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(G),s=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());I.position.set(-c.x,-box.min.y,-c.z);G.userData={h:s.y,w:s.x};sc.add(G);V.bp=G}
   catch(e){console.warn('bp30',e)}return V.bp}
 /* the two stand side by side and the camera takes them both in; a very long board is drawn a little shorter so the surfer does not shrink */
-function bpFrame(V,M,cam){const G=V.bp;if(!G)return;const H=M.userData.top||1,k=Math.min(1,H*1.16/G.userData.h),bw=G.userData.w*k,bh=G.userData.h*k,half=.27,x=half+bw/2+.035;
+function bpFrame(V,M,cam){const G=V.bp;if(!G)return;const H=M.userData.top||1,k=Math.min(1,H*1.16/G.userData.h),bw=G.userData.w*k,bh=G.userData.h*k,half=M.userData.half||.27,x=.27+bw/2+.035;
   /* the art is painted flipped for a mirrored sea (the menu's own board view undoes it the same way) */
   const I=G.children[0];if(I)I.scale.z=MIRROR?-1:1;
   G.visible=true;G.scale.setScalar(k);G.position.set(x,0,-.04);G.rotation.set(0,-.32,.035);
@@ -9777,7 +9777,71 @@ function sf25Keys(src,P,N){try{return window.__sf25!==0&&NG.selfie&&NG.want?NG.s
 /* the clock of one round: 0 she looks at the last picture, 4 the arm is all the way up, 6 the V of the other hand; two flashes; then a turn on her heels */
 function sf25At(t){const e=(a,b)=>sstep(a,b,t);return 4*e(.45,1.30)+2*e(1.95,2.55)-2*e(3.35,3.85)-4*e(3.70,4.55)}
 function sf25Turn(t){return -.34+.62*Math.min(t,3.4)/3.4+(2*PI-.62)*sstep(3.5,7.2,t)}
-function sf25Tick(M,t,turn){try{dgSel(M)}catch(e){}for(const c of M.children)if(c.isMesh&&c.geometry.userData.c67&&c.morphTargetInfluences){const s=Math.sin(performance.now()*.0062);c.morphTargetInfluences[0]=.5+.5*Math.sign(s)*Math.pow(Math.abs(s),.72)}let o=null,K=null;for(const c of M.children)if(c.isMesh&&(K=SF25.W.get(c.geometry))){o=c;break}if(!K)return false;t=((t%SF25.T)+SF25.T)%SF25.T;const L=K.K,x=clamp(sf25At(t)+.05*Math.sin(t*2.6)*sstep(1.2,1.6,t)*(1-sstep(3.2,3.5,t)),0,L.length-1),i=Math.min(L.length-2,Math.floor(x)),f=x-i,I=o.morphTargetInfluences;if(I){for(let k=0;k<I.length;k++)I[k]=0;I[i]=1-f;I[i+1]=f}
+/* pk35 (the user, 01/01: "Nessa hora de escolher o The Punk, faz ele tirando a guitarra das costas, tocando e olhando com uma cara bem de punk rock assim pra câmera"): on the choosers THE PUNK is not a still any more.
+   He is drawn with a skeleton of his own (ls/poses28.js works the bones out, nothing is skinned on the processor): over the shoulder for the neck, the guitar swung round on its strap, and he plays on the
+   beats of the song that is on, his stare fixed on you, brows down, one side of the lip up. window.__pk35=0 turns it off. */
+const PK={mp:null,ps:null,W:new WeakMap(),C:new WeakMap(),U:{smile:{value:0},focus:{value:0},open:{value:0}},a:new THREE.Vector3(),b:new THREE.Vector3(),q:new THREE.Quaternion(),r:new THREE.Quaternion(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),G:new THREE.Matrix4(),one:new THREE.Vector3(1,1,1),z:new THREE.Vector3(0,0,1),
+  u:new THREE.Vector3(),v:new THREE.Vector3(),w:new THREE.Vector3()};
+try{import('./ls/poses28.js?v=875a3f5e').then(m=>{PK.mp=m.makePoser}).catch(()=>{})}catch(e){}
+const pkOn=k=>k==='shredder'&&window.__pk35!==0&&!!PK.mp&&FACE_SIGN>0&&GTR.H.has(BODIES.shredder)&&!!(RIG.mesh&&RIG.mesh.skeleton);
+function pkBuild(G,mesh,src,B){const H=GTR.H.get(B),sk=RIG.mesh.skeleton,ps=PK.ps||(PK.ps=PK.mp(RIG)),L={rip:[0,0],b:{}},A=src.attributes,A3=THREE.BufferAttribute,X=A.position.array;
+  ps('shredder',src,X,null,false,0,['shaka','pocket',-1,1,8,4,-6],L);if(!L.w)return 0;
+  const g=mesh.geometry;g.setAttribute('position',A.position);if(A.normal)g.setAttribute('normal',A.normal);g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(L.w[0].a,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(L.w[1].a,4));
+  if(A.aSm&&B._lm){const a=A.aSm.array.slice(),e=src.userData.ex21||{},bz=e.bz||0;for(let i=0;i<a.length;i+=3){const k=X[i+2]-bz>0?1.15:-.15;a[i]*=k;a[i+1]*=k;a[i+2]*=k}g.setAttribute('aSm',new A3(a,3))}   /* the smile becomes a sneer: one corner up, the other a touch down */
+  const M=mesh.material,ob=M.onBeforeCompile,ck=M.customProgramCacheKey();M.onBeforeCompile=function(sh,r){ob.call(this,sh,r);if(sh.uniforms.uSmile){sh.uniforms.uSmile=PK.U.smile;sh.uniforms.uFocus=PK.U.focus;sh.uniforms.uOpen=PK.U.open}};M.customProgramCacheKey=()=>ck+'|pk35';
+  if(B._mo&&M.userData&&M.userData.uMo)M.userData.uMo.value.fromArray(B._mo);
+  const bones=sk.bones.map(()=>{const b=new THREE.Bone();b.matrixAutoUpdate=false;b.matrixWorldAutoUpdate=false;return b}),S=new THREE.Skeleton(bones,bones.map(()=>new THREE.Matrix4())),I=new THREE.Matrix4(),
+    mk=(ge,ma,n)=>{const o=new THREE.SkinnedMesh(ge,ma);o.bindMode='detached';o.bind(S,I);o.frustumCulled=false;o.position.copy(mesh.position);o.name=n;G.add(o);return o};
+  G.remove(mesh);const body=mk(g,M,'pk35');
+  const strap=B.gtrParts.find(p=>p.geometry.attributes.position.count===Math.max(...B.gtrParts.filter(q=>q.material.side===THREE.DoubleSide).map(q=>q.geometry.attributes.position.count))&&p.material.side===THREE.DoubleSide);
+  if(strap)mk(strap.geometry,strap.material,'pk35b');mk(pkStrap(H,L,X,sk),H.st.material,'pk35f').visible=false;
+  const gt=new THREE.Group();gt.name='pk35g';gt.matrixAutoUpdate=false;for(const c of H.G.children){const o=new THREE.Mesh(c.geometry,c.material);o.frustumCulled=false;gt.add(o)}G.add(gt);
+  const sp=(RIG.spine[1]||RIG.b.chest).bone;PK.W.set(S,{H,L,S,src,X,off:mesh.position.clone(),is:sk.bones.indexOf(sp),sp:RIG.spine[1]?'sp1':'chest'});G.userData.half=.36;G.userData.pk=1;pkPose(PK.W.get(S),0);return body}
+/* the strap as it lies with the guitar in front: over the shoulder on the neck's side, close to his own neck, each bit of it moving with the skin under it */
+function pkStrap(H,L,X,sk){const n=X.length/3;let y0=9,y1=-9,x0=9,x1=-9,z0=9,z1=-9;for(let i=0;i<n;i++){const x=X[i*3],y=X[i*3+1],z=X[i*3+2];y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}const T=y1-y0,bx=(x0+x1)/2,bz=(z0+z1)/2,
+    near=(y,z,f)=>{let m=f>0?-9:9;for(let i=0;i<n;i++)if(Math.abs(X[i*3+1]-y)<.013*T&&Math.abs(X[i*3+2]-bz-z)<.018*T)m=f>0?Math.max(m,X[i*3]):Math.min(m,X[i*3]);return Math.abs(m)<9?m:bx+f*.06*T},topAt=(x,z)=>{let m=0;for(let i=0;i<n;i++)if(Math.abs(X[i*3]-x)<.02*T&&Math.abs(X[i*3+2]-bz-z)<.012*T&&X[i*3+1]<y0+.86*T)m=Math.max(m,X[i*3+1]);return m||y0+.82*T};
+  const fm=new THREE.Matrix4().compose(H.fr.p.clone().add(new THREE.Vector3(0,-.062,0)),H.fr.q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(PK.z,-.20)),PK.one),gp=(u,v,w)=>new THREE.Vector3(u*H.L,v*H.L,w*H.L).applyMatrix4(fm),S=[gp(-.055,.085,.012)],shz=.062*T,tp=topAt(bx,shz),hn=S[0];
+  for(let k=1;k<=5;k++){const u=k/5.6,y=lerp(hn.y,tp-.012*T,u),z=lerp(hn.z-bz,shz,u);S.push(new THREE.Vector3(near(y,z,1)+.007*T,y,bz+z))}S.push(new THREE.Vector3(bx,tp+.006*T,bz+shz));
+  for(let k=0;k<=6;k++){const u=k/6,y=y0+(.79-.25*u)*T,z=(.058-.165*u)*T;S.push(new THREE.Vector3(near(y,z,-1)-.006*T,y,bz+z))}{const y=y0+.535*T;let m=0;for(let i=0;i<n;i++)if(Math.abs(X[i*3+1]-y)<.015*T&&X[i*3+2]<bz)m=Math.max(m,bz-X[i*3+2]);S.push(new THREE.Vector3(bx-.01*T,y,bz-Math.min(m,.14*T)-.006*T))}S.push(gp(0,-.135,.01));
+  const C=new THREE.CatmullRomCurve3(S,false,'centripetal'),N=84,hw=.0105*T,P=[],O=[],I=[],W=[],ix=[],iS=sk.bones.indexOf((RIG.spine[1]||RIG.b.chest).bone),o=new THREE.Vector3(),sd=new THREE.Vector3(),[wi,ww]=[L.w[0].a,L.w[1].a];
+  for(let k=0;k<=N;k++){const p=C.getPoint(k/N),t=C.getTangent(k/N),tk=clamp((p.y-(tp-.03*T))/(.03*T),0,1);o.set(p.x-bx,0,p.z-bz).normalize().lerp(new THREE.Vector3(0,1,0),tk*.85);o.addScaledVector(t,-o.dot(t)).normalize();sd.crossVectors(t,o).normalize();
+    let bi=0,bd=9;for(let i=0;i<n;i++){const d=(X[i*3]-p.x)**2+(X[i*3+1]-p.y)**2+(X[i*3+2]-p.z)**2;if(d<bd){bd=d;bi=i}}const e=clamp(Math.max(1-k/N/.07,(k/N-.88)/.10),0,1);
+    for(const s of [-1,1]){P.push(p.x+sd.x*s*hw,p.y+sd.y*s*hw,p.z+sd.z*s*hw);O.push(o.x,o.y,o.z);const w=[0,1,2,3].map(c=>[wi[bi*4+c],ww[bi*4+c]*(1-e)]).sort((a,b)=>b[1]-a[1]);if(e>0){const l=w[3][1];w[0][1]+=l;w[3]=[iS,e]}for(const q of w){I.push(q[0]);W.push(q[1])}}
+    if(k<N){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(O,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(I,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(W,4));g.setIndex(ix);return g}
+/* one instant of it: c seconds since he was picked. Everything the hands hold is worked out from where the guitar is */
+function pkPose(K,c){const {H,L}=K,b=gtBeat(),r=sstep(.30,.78,c),q=sstep(.85,1.62,c),held=c>.80,pl=sstep(1.98,2.06,c),up=sstep(1.45,1.72,c)*(1-sstep(1.90,2.0,c)),w=sstep(1.9,2.3,c),half=b.len<.42,ph=half?((((b.i%2)+2)%2)+b.ph)/2:b.ph,bt=half?Math.floor(b.i/2):b.i,
+    N=((bt%16)+16)%16,f=N+ph,nod=Math.cos(2*PI*ph),lv=.55+.16*b.lv,BG=w*sstep(7.6,8,f)*(1-sstep(11.5,12,f)),SC=w*sstep(11.9,12.3,f)*(1-sstep(14.9,15.5,f)),hit=Math.exp(-Math.max(0,c-2.0)*3.2)*(c>1.96?1:0),sd=Math.sin(PI*(bt+ph));   /* sixteen beats: eight staring, four banging his head, four shouting */
+  /* the body */
+  Object.assign(L.b,{dx:.010*w,dy:-.006*r-.020*w-w*lv*.011*(.5+.5*nod)-.018*hit,dz:.010*w*sd,cz:3*r*(1-q)+w*(5+3.2*lv*nod*(.5+BG)+7*BG)+9*hit-8*up-7*SC,st:.040*sstep(1.1,1.9,c)});
+  const cy=lerp(-6,-9,w)+20*r*(1-q)-9*up,hy=lerp(8,-6,w)-26*r*(1-sstep(.9,1.3,c))-cy*.35*w,ht=4+w*(5+2.5*sd)-3*SC,hp=-4-w*(4+lv*5*nod*(1-SC))-BG*(8+13*nod)+SC*8-16*hit+10*up;
+  const sk=(k,n)=>[k.T,k.e,k.d,k.p].forEach((v,i)=>v.lerp([n.T,n.e,n.d,n.p][i],n.k));
+  const P=(o,u,v,z)=>o.set(u*H.L,v*H.L,z*H.L).applyMatrix4(PK.G),U=PK.u,V=PK.v,Z=PK.w,AR=(s,S0)=>{};
+  L.mid=(D,app)=>{   /* the guitar: on his back, round his side, in front; rocking on the beat */
+    const a=PK.a,m=PK.q;a.copy(H.bk.p).multiplyScalar((1-q)*(1-q)).addScaledVector(H.md.p,2*q*(1-q)).addScaledVector(H.fr.p,q*q);if(q<.5)m.copy(H.bk.q).slerp(H.md.q,q*2);else m.copy(H.md.q).slerp(H.fr.q,q*2-1);
+    PK.r.setFromAxisAngle(PK.z,q*-.20+w*(-.14*SC+.035*nod+.05*BG));m.multiply(PK.r);a.y+=.010*w*SC-.062*q*q;PK.m.compose(a,m,PK.one);const d=D[K.sp];PK.n.makeRotationFromQuaternion(d.q).setPosition(d.t);PK.G.multiplyMatrices(PK.n,PK.m);PK.G.extractBasis(U,V,Z)};
+  const V3=(x,y,z)=>new THREE.Vector3(x,y,z),bar=Math.floor(b.i/(b.lv===3?2:4)),NP=[.27,.32,.29,.345,.26,.33],a0=NP[((bar%6)+6)%6],a1=NP[(((bar+1)%6)+6)%6],bp=(b.i+b.ph)/(b.lv===3?2:4)-bar,vf=lerp(a0,a1,sstep(.88,1,bp));
+  /* his right hand: the sign of the horns first, then over the shoulder and round the neck for good */
+  const neck=o=>{const k=o.named('shaka'),d=U.clone().multiplyScalar(.80).addScaledVector(V,.42).addScaledVector(Z,.30),p=Z.clone().addScaledVector(V,.10),bk=V3(-.75,.35,-.35),bp2=V3(.05,-.35,-1),d2=bk.lerp(d,q).normalize(),p2=bp2.lerp(p,q).normalize(),T=P(V3(),lerp(-.022,.012,q),lerp(lerp(.37,.28,sstep(0,.4,q)),vf,sstep(1.7,2,c)),lerp(-.006,.022,q));
+    T.addScaledVector(d2,-.040).addScaledVector(p2,-.010);
+    const fr=sstep(.02,.16,q)*(1-sstep(.66,.97,q));if(fr>0){const C=o.app(o.D.chest,V3(.215,.745,.085));T.lerp(C,fr);d2.lerp(V3(.35,.85,-.35),fr).normalize();p2.lerp(V3(.2,.1,-1),fr).normalize()}   /* he lets the neck go round behind his head and meets it in front */
+    sk(k,{T,e:V3(lerp(.75,-.55,q),lerp(.10,-1,q),lerp(.8,.45,q)),d:d2,p:p2,k:r});k.c=lerp(k.c,.62,sstep(.7,.85,c));if(r>.3)k.sh=0;return k};
+  /* his left hand: out of the pocket, behind for the body, high in the air, and down on the strings */
+  const R=b.len>.5&&(b.m&10)?2:1,near0=b.ph>.75?1:b.m&1,ht2=R===2?1:(b.ph<.25||b.ph>.75)?near0:(b.m>>2)&1,am=(.046+.014*b.lv)*(ht2?1:.55),sw=-Math.sin(2*PI*R*b.ph);
+  const pick=o=>{const k=o.named('pocket'),d=V3(.10,-.20,.95).normalize(),p=V3(-1,-.10,.12).normalize(),bd=V3(-.70,-.35,.55),d2=bd.lerp(d,q).normalize(),p2=V3(.1,.2,1).lerp(p,q).normalize();
+    const T=P(V3(),lerp(.045,.012+am*sw,pl),lerp(-.06,.004,pl),lerp(.030,.052+(ht2?0:.022),pl));T.addScaledVector(d2,-.060).addScaledVector(p2,-.016);
+    let air=up;const e8=((b.i%16)+16)%16,x=e8===6?b.ph/2:e8===7?.5+b.ph/2:-1;
+    if(up>0){const S=o.app(o.D.chest,o.S0);T.lerp(S.clone().add(V3(.10,.245,-.10)),up)}
+    if(x>=0&&c>3){const an=2*PI*x-.9,wm=sstep(0,.18,x)*(1-sstep(.84,1,x)),S=o.app(o.D.chest,o.S0);T.lerp(S.add(V3(.09+.20*Math.cos(an),-.02+.235*Math.sin(-an),-.05)),wm);air=Math.max(air,wm*.8)}   /* a windmill into every other bar */
+    d2.lerp(V3(.1,1,-.1),up).normalize();p2.lerp(V3(1,0,.2),up).normalize();sk(k,{T,e:V3(lerp(-.9,-.30,q),lerp(.1,-.30,q),-1),d:d2,p:p2,k:sstep(.45,.85,c)});k.c=lerp(k.c,lerp(.62,.80,air),sstep(.6,.9,c));return k};
+  const hr=K.ar0??(K.ar0=1),R3=PK.ps('shredder',K.src,K.X,null,false,0,[neck,pick,-1,lerp(1,.55,w),hy,ht,cy,hp],L);if(!R3)return;
+  const B3=K.S.bones;for(let i=0;i<B3.length;i++){const t=R3[i];if(t)B3[i].matrixWorld.makeRotationFromQuaternion(t.q).setPosition(t.t)}
+  K.held=held;K.q=q;(K.gm||(K.gm=new THREE.Matrix4())).copy(PK.G).premultiply(PK.n.makeTranslation(K.off.x,K.off.y,K.off.z));
+  const F=PK.U,bl=sstep(.5,1.6,c);F.focus.value=lerp(.55,.95,bl);F.smile.value=lerp(.35,1,bl)*(1-.75*SC);F.open.value=Math.max(0,.95*SC*(.72+.28*Math.sin(f*PI*2)),.75*hit,.35*up)}
+function pkTick(M){if(!M||!M.userData.pk)return false;let o=null;for(const c of M.children)if(c.name==='pk35'){o=c;break}const K=o&&PK.W.get(o.skeleton);if(!K)return false;const now=performance.now()/1000;let C=PK.C.get(M);if(!C||now-C.l>.7)PK.C.set(M,C={t:0,l:now});C.t+=Math.min(.06,Math.max(0,now-C.l));C.l=now;const c=window.__pkT!=null?window.__pkT:C.t;
+  try{pkPose(K,c)}catch(e){if(!PK.err){PK.err=1;console.warn('pk35',e)}}for(const q of M.children){if(q.name==='pk35g'){q.matrix.copy(K.gm);q.matrixWorldNeedsUpdate=true}else if(q.name==='pk35b')q.visible=!K.held;else if(q.name==='pk35f')q.visible=K.q>.90}
+  M.rotation.y=-PI/2+lerp(.30,.10,sstep(.6,1.9,c))+.07*Math.sin(c*.55);return true}   /* he faces you and stays facing you */
+function sf25Tick(M,t,turn){if(pkTick(M))return true;try{dgSel(M)}catch(e){}for(const c of M.children)if(c.isMesh&&c.geometry.userData.c67&&c.morphTargetInfluences){const s=Math.sin(performance.now()*.0062);c.morphTargetInfluences[0]=.5+.5*Math.sign(s)*Math.pow(Math.abs(s),.72)}let o=null,K=null;for(const c of M.children)if(c.isMesh&&(K=SF25.W.get(c.geometry))){o=c;break}if(!K)return false;t=((t%SF25.T)+SF25.T)%SF25.T;const L=K.K,x=clamp(sf25At(t)+.05*Math.sin(t*2.6)*sstep(1.2,1.6,t)*(1-sstep(3.2,3.5,t)),0,L.length-1),i=Math.min(L.length-2,Math.floor(x)),f=x-i,I=o.morphTargetInfluences;if(I){for(let k=0;k<I.length;k++)I[k]=0;I[i]=1-f;I[i+1]=f}
   const ph=M.getObjectByName('ph25');if(ph){const A=L[i].hand,B=L[i+1].hand;SF25.q.copy(A.q).slerp(B.q,f);ph.position.copy(K.g).applyQuaternion(SF25.q);SF25.v.copy(A.w).lerp(B.w,f);ph.position.add(SF25.v).add(o.position);ph.quaternion.copy(SF25.q).multiply(K.r);
     const fl=Math.max(0,1-Math.abs(t-1.80)/.13,1-Math.abs(t-3.05)/.13),g=ph.getObjectByName('fl25');if(g){g.visible=fl>.01;g.material.opacity=fl;g.scale.setScalar(.10+.34*fl)}}
   if(turn)M.rotation.y=-FACE_SIGN*PI/2+sf25Turn(t);return true}
@@ -9809,7 +9873,8 @@ function svModel(bk){if(SV.m[bk])return SV.m[bk];if(bk==='kid'){const K=kidSnap(
   let map=null;const im=(B.map||B.mesh.material.map)&&(B.map||B.mesh.material.map).image;if(im){const cv=document.createElement('canvas'),cz=B.pr26&&!QCOARSE?2048:1024;cv.width=cv.height=cz;{const cx=cv.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,cz,cz)}if(bk==='pro'&&!B.pr26&&(LYC.k.value||0)>0.5)svLycPaint(cv,src);map=new THREE.CanvasTexture(cv);map.flipY=false}   /* its own copy of the texture, smaller, for this little canvas */
   if(NGP||(B.lyc&&B._jy)||B.hist||B.pr26)g.setAttribute('aRp',sp);const G=new THREE.Group(),mesh=new THREE.Mesh(g,B.pr26?pr26Mat(map,1):B.plain?new THREE.MeshStandardMaterial({map,roughness:0.62,metalness:0}):histMat(childMat(skWarm(bod3Mat(map,!!B.text,!!B.face,true,undefined,false,B.lyc?B._jy:null,1),B),B,bx),B,1));   mesh.position.set(-bx,0,-bz);G.add(mesh);if(NGP)NG.alive(mesh,NGP);if(DGK&&NGP&&!NGP.alt)try{dgAlt(mesh,src,DGK,P,bx,bz)}catch(e){console.warn('dg31 alt',e)}if(NGP&&NGP.alt&&bk==='theo2')g.userData.c67=1;/* c67: the chooser shows copies of this mesh, which lose its hook; sf25Tick drives the 67 on them */if(TGK&&NGP)try{const hi=tgKeys(mesh,src,TGK[0],TGK[1]);if(hi)top=Math.max(top,(hi+.03)/1.06)}catch(e){console.warn('tg31',e)}let SFW=null;if(SFK&&NGP){const K=sf25Keys(src,SFK[0],SFK[1]);if(K&&K.every(Boolean)){SFW=sf25Dress(mesh,K);for(const k of K)top=Math.max(top,(k.hi+.10)/1.06)}}
   if(B.hatM){const hmc=B.hatM.material.clone();hmc.onBeforeCompile=B.hatM.material.onBeforeCompile;const h=new THREE.Mesh(ngG(B.hatM.geometry),hmc);h.position.copy(mesh.position);G.add(h)}
-  if(B.gtrParts)for(const p of B.gtrParts){const h=new THREE.Mesh(ngG(p.geometry),p.material);h.position.copy(mesh.position);G.add(h)}
+  let PKL=0;if(NGP&&pkOn(bk))try{PKL=pkBuild(G,mesh,src,B)}catch(e){console.warn('pk35',e)}
+  if(B.gtrParts&&!PKL)for(const p of B.gtrParts){const h=new THREE.Mesh(ngG(p.geometry),p.material);h.position.copy(mesh.position);G.add(h)}
   if(B.hxParts)for(const p of B.hxParts){const h=new THREE.Mesh(ngG(p.geometry),p.material.clone());h.position.copy(mesh.position);G.add(h)}   /* THE PUNK's guitar */
   if(B.prop){const d=B.prop.G.clone(),vi=B.prop.vi;d.position.set(P[vi*3]-bx,P[vi*3+1],P[vi*3+2]-bz);d.scale.setScalar(1/(RIG.s||1.84));d.visible=true;if(B.prop.selfie)d.quaternion.identity();G.add(d)}   /* the caipirinha, in the hand that hangs down now */
   if(bk==='cruiser'){try{const b=momBoySnap();if(b){b.position.add(mesh.position);G.add(b)}}catch(e){}}
@@ -9835,7 +9900,7 @@ function svShow(on){const cv=document.getElementById('svView');SV.on=!!on&&!!cv;
     svLoad();svTryTick();
     const M=svModel(SV_L[SV.i][1]);if(M!==SV.cur){if(SV.cur)SV.g.remove(SV.cur);if(M){SV.g.add(M);M.rotation.y=-FACE_SIGN*PI/2+0.5}SV.cur=M;SV.sf=0;svWait(!M)}
     if(!M){SV.wt=(SV.wt||0)+dt;if(SV.wt>15&&SV.pin<0&&!SVQ.lite){SV.wt=0;svPick(svNext(SV.i),0)}}else SV.wt=0;   /* (a body that never comes: the turntable moves on after 15 s) */
-    if(M){SV.hold+=dt;if(SV.pin<0&&SV.hold>2.1)svAhead();if(SV.pin<0&&SV.hold>(M.getObjectByName('ph25')?4.9:3.2)&&!SVQ.lite)svPick(svNext(SV.i),0);SV.sf=(SV.sf||0)+dt;if(!sf25Tick(M,SV.sf,1))M.rotation.y+=dt*0.9;   /* round and round; a new surfer every few seconds */
+    if(M){SV.hold+=dt;if(SV.pin<0&&SV.hold>2.1)svAhead();if(SV.pin<0&&SV.hold>(M.userData.pk?7.5:M.getObjectByName('ph25')?4.9:3.2)&&!SVQ.lite)svPick(svNext(SV.i),0);SV.sf=(SV.sf||0)+dt;if(!sf25Tick(M,SV.sf,1))M.rotation.y+=dt*0.9;   /* round and round; a new surfer every few seconds */
       const H=M.userData.top||1,tn=Math.tan(SV.c.fov*PI/360),d=Math.max(H*0.56/tn,0.34/(tn*SV.c.aspect));SV.c.position.set(0,H*0.56,d);SV.c.lookAt(0,H*0.5,0);if(window.__bp30!==0&&bpFor(SV,SV.s,SV_L[SV.i][0]))bpFrame(SV,M,SV.c)}else if(SV.bp)SV.bp.visible=false;
     try{tgStage(SV,!!M&&SV_L[SV.i][1]==='thunder',M,SV.c,dt)}catch(e){}SV.r.render(SV.s,SV.c)};
   SV.raf=requestAnimationFrame(loop)}
